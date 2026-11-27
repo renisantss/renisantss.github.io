@@ -30,7 +30,6 @@
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
-      /* Grid técnico sutil no fundo */
       background-image: 
         radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08), transparent 35%),
         radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08), transparent 35%),
@@ -110,7 +109,7 @@
       color: #04130d !important;
     }
 
-    /* HERO ASSIMÉTRICO EXECUTIVO */
+    /* HERO */
     .hero {
       padding: 84px 0 64px;
       display: grid;
@@ -268,7 +267,7 @@
 
     .meta-item strong { color: var(--text-main); }
 
-    /* FAIXA DE DESTAQUES / KPIs */
+    /* KPIs */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -326,7 +325,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* FILTROS INTERATIVOS */
+    /* FILTROS */
     .filter-tabs {
       display: flex;
       gap: 8px;
@@ -354,7 +353,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
-    /* GRID DE PROJETOS */
+    /* PROJETOS */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -378,7 +377,7 @@
     }
 
     .project-preview {
-      height: 210px;
+      height: 220px;
       background: linear-gradient(135deg, #0f172a 0%, #132238 100%);
       border-bottom: 1px solid var(--border);
       position: relative;
@@ -416,6 +415,7 @@
       position: absolute;
       top: 14px;
       right: 14px;
+      z-index: 2;
       background: rgba(6, 9, 15, 0.85);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
@@ -484,7 +484,7 @@
     .card-link.secondary { color: var(--text-muted); }
     .card-link:hover { opacity: 0.8; text-decoration: underline; }
 
-    /* COMPETÊNCIAS EM ARQUITETURA DE 2 PILARES */
+    /* PILARES */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -667,68 +667,110 @@
       </div>
 
       <div class="projects-grid">
-        <!-- PROJETO 1 -->
+        <!-- PROJETO 1: CATÁLOGO + BI -->
         <article class="project-card" data-category="bi python">
           <div class="project-preview">
-            <span class="status-badge">Em Produção</span>
-            <!-- Para colocar o print real: substitua a div abaixo por <img src="img/catalogo.png" alt="Catálogo Web"> -->
-            <div class="preview-placeholder">
-              <span>catalogo-isabelle.streamlit.app</span>
-            </div>
+            <span class="status-badge">Em Produção · Extensão</span>
+            <img src="img/catalogo.jpg" alt="Dashboard Gestão Catálogo Isabelle">
           </div>
           <div class="project-content">
             <div>
-              <h3>Catálogo Web & Análise Estatística</h3>
+              <h3>Catálogo Web & BI Comercial</h3>
               <p>
-                Projeto de extensão universitária para microempreendedora no RJ: aplicação web conectada a banco em nuvem e estudo estatístico comparativo de 44 atendimentos comerciais.
+                Sistema web em produção (Streamlit + Supabase) integrado a painel Power BI com estudo estatístico de 44 atendimentos, revelando queda de 77,5% no tempo médio de atendimento e R$ 8,93 mil faturados.
               </p>
               <div class="stack-list">
+                <span>Power BI</span>
                 <span>Python</span>
                 <span>Streamlit</span>
                 <span>Supabase</span>
-                <span>Estatística</span>
               </div>
             </div>
             <div class="card-footer">
               <a href="https://catalogo-isabelle.streamlit.app" target="_blank" class="card-link">Acessar Aplicação ↗</a>
-              <a href="https://github.com/renisantss/Trabalho-extens-o" target="_blank" class="card-link secondary">Repositório GitHub ↗</a>
+              <a href="https://github.com/renisantss/Trabalho-extens-o" target="_blank" class="card-link secondary">Repositório ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- PROJETO 2 -->
+        <!-- PROJETO 2: PERFORMANCE FINANCEIRA -->
         <article class="project-card" data-category="bi">
           <div class="project-preview">
             <span class="status-badge">Business Intelligence</span>
-            <!-- <img src="img/financeiro.png" alt="Dashboard Performance Financeira"> -->
-            <div class="preview-placeholder">
-              <span>Power BI · Star Schema & DAX</span>
-            </div>
+            <img src="img/financeiro.jpg" alt="Dashboard Performance Financeira">
           </div>
           <div class="project-content">
             <div>
               <h3>Dashboard Performance Financeira</h3>
               <p>
-                Painel executivo estruturado em modelagem dimensional com medidas DAX de inteligência temporal (DATESYTD, SAMEPERIODLASTYEAR), médias móveis, Drill Down e Bookmarks.
+                Painel executivo estruturado em modelagem Star Schema com medidas DAX temporais, análise de desvio orçamentário (-7,72%), ranking por responsável e faturamento por setor (R$ 49,51 Mi).
+              </p>
+              <div class="stack-list">
+                <span>Power BI</span>
+                <span>DAX</span>
+                <span>Star Schema</span>
+                <span>Figma</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/renisantss" target="_blank" class="card-link">Ver no GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJETO 3: GESTÃO DE PESSOAS -->
+        <article class="project-card" data-category="bi">
+          <div class="project-preview">
+            <span class="status-badge">People Analytics</span>
+            <img src="img/rh.jpg" alt="Dashboard Gestão de Pessoas">
+          </div>
+          <div class="project-content">
+            <div>
+              <h3>Dashboard Gestão de Pessoas (RH)</h3>
+              <p>
+                Painel de indicadores de Recursos Humanos com árvore hierárquica interativa, tooltip customizado de horas extras por cargo, análise de desempenho e monitoramento de 234 contratações.
               </p>
               <div class="stack-list">
                 <span>Power BI</span>
                 <span>DAX</span>
                 <span>Power Query</span>
-                <span>Figma</span>
+                <span>Excel</span>
               </div>
             </div>
             <div class="card-footer">
-              <a href="https://github.com/renisantss" target="_blank" class="card-link">Ver Detalhes no GitHub ↗</a>
+              <a href="https://github.com/renisantss" target="_blank" class="card-link">Ver no GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <!-- PROJETO 3 -->
+        <!-- PROJETO 4: DASHBOARD CORINTHIANS -->
+        <article class="project-card" data-category="bi">
+          <div class="project-preview">
+            <span class="status-badge">Análise Esportiva</span>
+            <img src="img/corinthians.png" alt="Dashboard Corinthians">
+          </div>
+          <div class="project-content">
+            <div>
+              <h3>Dashboard Corinthians · Brasileirão</h3>
+              <p>
+                Painel analítico personalizado para acompanhamento de desempenho esportivo, aproveitamento percentual (38,1%), saldo de gols, pontuação acumulada e histórico rodada a rodada.
+              </p>
+              <div class="stack-list">
+                <span>Power BI</span>
+                <span>Excel</span>
+                <span>Data Viz</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com/renisantss" target="_blank" class="card-link">Ver no GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJETO 5: SISTEMA DE VENDAS PYTHON -->
         <article class="project-card" data-category="python">
           <div class="project-preview">
             <span class="status-badge">Engenharia de Software</span>
-            <!-- <img src="img/vendas.png" alt="Sistema de Vendas"> -->
             <div class="preview-placeholder">
               <span>Arquitetura Modular · .exe</span>
             </div>
@@ -752,11 +794,10 @@
           </div>
         </article>
 
-        <!-- PROJETO 4 -->
+        <!-- PROJETO 6: MAPA DE MÉTRICAS -->
         <article class="project-card" data-category="bi python">
           <div class="project-preview">
             <span class="status-badge">Analytics & Algoritmos</span>
-            <!-- <img src="img/metricas.png" alt="Mapa de Métricas"> -->
             <div class="preview-placeholder">
               <span>Séries Temporais · Matplotlib</span>
             </div>
