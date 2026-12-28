@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Renilson Santos · Análise de Sistemas & Dados</title>
+  <title>Renilson Santos · Análise de Sistemas e Dados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@
       box-shadow: 0 0 12px var(--primary);
     }
 
-    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
 
     .nav-links a {
       color: var(--text-muted);
@@ -434,7 +434,7 @@
     .card-link.secondary { color: var(--text-muted); }
     .card-link:hover { opacity: 0.8; text-decoration: underline; }
 
-    /* PILARES */
+    /* PILARES E CERTIFICADOS */
     .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
     .pillar-card {
@@ -576,9 +576,24 @@
       font-size: 0.9rem;
     }
 
+    .admin-field input[type="file"] {
+      padding: 8px;
+      cursor: pointer;
+    }
+
     .admin-field input:focus, .admin-field textarea:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    .upload-preview {
+      max-width: 240px;
+      max-height: 140px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hover);
+      margin-top: 6px;
+      display: none;
+      object-fit: cover;
     }
 
     .admin-item {
@@ -632,6 +647,7 @@
         <div class="nav-links">
           <a href="#projetos">Projetos</a>
           <a href="#competencias">Competências</a>
+          <a href="#certificados">Certificados</a>
           <a href="#contato" class="nav-cta">Entrar em Contato</a>
         </div>
       </nav>
@@ -664,7 +680,7 @@
           <img src="https://github.com/renisantss.png" alt="Renilson Santos" />
         </div>
         <h3>Renilson Santos</h3>
-        <div class="profile-role">ADS · Python & Power BI</div>
+        <div class="profile-role">ADS · Python e Power BI</div>
         <div class="profile-meta">
           <div class="meta-item">
             <span>Localização</span>
@@ -672,7 +688,7 @@
           </div>
           <div class="meta-item">
             <span>Foco Técnico</span>
-            <strong>Dados & Backend</strong>
+            <strong>Dados e Backend</strong>
           </div>
           <div class="meta-item">
             <span>Formação</span>
@@ -680,7 +696,7 @@
           </div>
           <div class="meta-item">
             <span>Deploy Ativo</span>
-            <strong>Streamlit & Cloud</strong>
+            <strong>Streamlit e Cloud</strong>
           </div>
         </div>
       </aside>
@@ -697,7 +713,7 @@
         <span>Arquitetura limpa e estruturas</span>
       </div>
       <div class="kpi-box">
-        <strong>Cloud & Web</strong>
+        <strong>Cloud e Web</strong>
         <span>Aplicações Streamlit + Supabase</span>
       </div>
       <div class="kpi-box">
@@ -716,8 +732,8 @@
 
         <div class="filter-tabs">
           <button class="tab-btn active" data-filter="all">Todos</button>
-          <button class="tab-btn" data-filter="bi">Dados & BI</button>
-          <button class="tab-btn" data-filter="python">Python & Sistemas</button>
+          <button class="tab-btn" data-filter="bi">Dados e BI</button>
+          <button class="tab-btn" data-filter="python">Web, Python e Sistemas</button>
         </div>
       </div>
 
@@ -735,21 +751,59 @@
 
       <div class="pillars-grid">
         <div class="pillar-card">
-          <h3>📊 Dados, Analytics & Business Intelligence</h3>
+          <h3>📊 Dados, Analytics e Business Intelligence</h3>
           <ul class="pillar-list">
             <li><strong>Power BI Desktop:</strong> Modelagem Star Schema, ETL no Power Query, DAX temporal, Bookmarks e Tooltips customizados.</li>
-            <li><strong>Estatística & Excel:</strong> Análise descritiva, dispersão, tratamento de bases e indicadores de desempenho (KPIs).</li>
+            <li><strong>Estatística e Excel:</strong> Análise descritiva, dispersão, tratamento de bases e indicadores de desempenho (KPIs).</li>
             <li><strong>Design de Dashboards:</strong> Prototipação de layouts e hierarquia visual no Figma.</li>
           </ul>
         </div>
 
         <div class="pillar-card">
-          <h3>⚙️ Desenvolvimento de Software & Cloud</h3>
+          <h3>⚙️ Desenvolvimento de Software e Cloud</h3>
           <ul class="pillar-list">
             <li><strong>Python:</strong> Modularização (PEP 8), estruturas de dados, programação funcional (map/filter/reduce), testes e PyInstaller.</li>
-            <li><strong>Aplicações Web & Dados:</strong> Desenvolvimento com Streamlit e visualização analítica com Matplotlib.</li>
-            <li><strong>Banco de Dados & Versionamento:</strong> Supabase (PostgreSQL em nuvem), JSON/CSV e Git/GitHub.</li>
+            <li><strong>Aplicações Web e Dados:</strong> Desenvolvimento com Streamlit e visualização analítica com Matplotlib.</li>
+            <li><strong>Banco de Dados e Versionamento:</strong> Supabase (PostgreSQL em nuvem), JSON/CSV e Git/GitHub.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICADOS -->
+    <section id="certificados">
+      <div class="section-top">
+        <div>
+          <span class="section-tag">// Formação Complementar</span>
+          <h2>Certificados</h2>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <h3>🎓 Power BI</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+            <strong>Hashtag Treinamentos</strong> · Modelagem de dados, Power Query, DAX e criação de dashboards gerenciais.
+          </p>
+          <div class="stack-list" style="margin-bottom: 14px;">
+            <span>Power BI</span>
+            <span>DAX</span>
+            <span>Power Query</span>
+          </div>
+          <!-- Coloque o link ou imagem do certificado no href abaixo -->
+          <a href="#" target="_blank" class="card-link">Ver Certificado ↗</a>
+        </div>
+
+        <div class="pillar-card">
+          <h3>💻 Análise e Desenvolvimento de Sistemas</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px;">
+            <strong>Centro Universitário Celso Lisboa</strong> · Graduação em andamento (2º período), com foco em algoritmos, dados e sistemas.
+          </p>
+          <div class="stack-list" style="margin-bottom: 0;">
+            <span>ADS</span>
+            <span>Python</span>
+            <span>Banco de Dados</span>
+          </div>
         </div>
       </div>
     </section>
@@ -808,15 +862,21 @@
           <div class="admin-field">
             <label>Categoria (Filtro) *</label>
             <select id="p-cat">
-              <option value="bi">Dados & BI</option>
-              <option value="python">Python & Sistemas</option>
-              <option value="bi,python">Ambos (Dados & Python)</option>
+              <option value="bi">Dados e BI</option>
+              <option value="python">Web, Python e Sistemas</option>
+              <option value="bi,python">Ambos (Dados e Python)</option>
             </select>
           </div>
           <div class="admin-field">
-            <label>Caminho da Imagem (pasta img/)</label>
-            <input type="text" id="p-img" placeholder="Ex: img/logistica.png">
+            <label>Upload da Imagem do Projeto</label>
+            <input type="file" id="p-img-file" accept="image/*">
+            <img id="p-img-preview" class="upload-preview" alt="Preview da imagem">
           </div>
+        </div>
+
+        <div class="admin-field">
+          <label>Ou caminho/link da imagem (opcional)</label>
+          <input type="text" id="p-img" placeholder="Ex: img/logistica.png">
         </div>
 
         <div class="admin-field">
@@ -862,14 +922,74 @@
     const SENHA_ADMIN = "1512";
     const STORAGE_KEY = "renisantss_portfolio_projetos_v1";
 
+    const PROJETOS_TERAN = [
+      {
+        visivel: true,
+        titulo: "Teran Barber Studio (Site e Agendamento)",
+        badge: "Desenvolvimento Web",
+        categorias: ["python"],
+        imagem: "",
+        placeholder: "Teran Barber Studio",
+        descricao: "Aplicação web completa para barbearia com vitrine de serviços, painel administrativo e integração com banco de dados e storage em nuvem via Supabase.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "Supabase"],
+        links: [
+          { texto: "Acessar Site ↗", url: "https://teranbarberstudio.github.io/Teran-barber/", principal: true },
+          { texto: "GitHub", url: "https://github.com/teranbarberstudio/Teran-barber", principal: false }
+        ]
+      },
+      {
+        visivel: true,
+        titulo: "Teran Corporativo (Gestão B2B)",
+        badge: "Sistema Web",
+        categorias: ["python"],
+        imagem: "",
+        placeholder: "Teran Corporativo",
+        descricao: "Plataforma corporativa voltada para empresas parceiras, controle de planos (Estreia, Bronze, Prata e Ouro), cadastro de equipes, agendamentos e painel administrativo.",
+        tecnologias: ["HTML", "CSS", "JavaScript", "Supabase"],
+        links: [
+          { texto: "GitHub", url: "https://github.com/TeranBarber/teran-corporativo", principal: true }
+        ]
+      }
+    ];
+
     // Carrega alterações salvas localmente ou usa a lista oficial do projetos.js
-    let listaProjetos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...MEUS_PROJETOS];
+    const baseProjetos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...(typeof MEUS_PROJETOS !== 'undefined' ? MEUS_PROJETOS : [])];
+    let listaProjetos = [...baseProjetos];
+
+    // Adiciona os dois projetos da Barbearia Teran se ainda não existirem na lista
+    PROJETOS_TERAN.forEach(t => {
+      if (!listaProjetos.some(p => p.titulo === t.titulo)) {
+        listaProjetos.push(t);
+      }
+    });
+
+    let imagemUploadBase64 = "";
 
     const container = document.getElementById('projects-container');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const adminModal = document.getElementById('admin-modal');
     const adminList = document.getElementById('admin-project-list');
+    const inputImgFile = document.getElementById('p-img-file');
+    const previewImg = document.getElementById('p-img-preview');
+
+    // Lê a imagem selecionada e converte para Base64
+    inputImgFile.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) {
+        imagemUploadBase64 = "";
+        previewImg.style.display = 'none';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        imagemUploadBase64 = ev.target.result;
+        previewImg.src = imagemUploadBase64;
+        previewImg.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
 
     function salvarLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(listaProjetos));
@@ -964,12 +1084,14 @@
     // Adicionar novo projeto pelo formulário
     document.getElementById('new-project-form').addEventListener('submit', e => {
       e.preventDefault();
+      const imagemFinal = imagemUploadBase64 || document.getElementById('p-img').value.trim();
+
       const novo = {
         visivel: true,
         titulo: document.getElementById('p-titulo').value.trim(),
         badge: document.getElementById('p-badge').value.trim(),
         categorias: document.getElementById('p-cat').value.split(','),
-        imagem: document.getElementById('p-img').value.trim(),
+        imagem: imagemFinal,
         placeholder: document.getElementById('p-titulo').value.trim(),
         descricao: document.getElementById('p-desc').value.trim(),
         tecnologias: document.getElementById('p-tech').value.split(',').map(t => t.trim()).filter(Boolean),
@@ -980,6 +1102,8 @@
       listaProjetos.unshift(novo);
       salvarLocal();
       e.target.reset();
+      imagemUploadBase64 = "";
+      previewImg.style.display = 'none';
       alert("Projeto adicionado! Lembre-se de copiar o projetos.js para salvar no GitHub.");
     });
 
@@ -995,7 +1119,12 @@
     document.getElementById('reset-default-btn').addEventListener('click', () => {
       if (confirm("Descartar alterações locais e voltar para a lista oficial do GitHub?")) {
         localStorage.removeItem(STORAGE_KEY);
-        listaProjetos = [...MEUS_PROJETOS];
+        listaProjetos = [...(typeof MEUS_PROJETOS !== 'undefined' ? MEUS_PROJETOS : [])];
+        PROJETOS_TERAN.forEach(t => {
+          if (!listaProjetos.some(p => p.titulo === t.titulo)) {
+            listaProjetos.push(t);
+          }
+        });
         renderizarPortfolio();
         renderizarListaAdmin();
       }
