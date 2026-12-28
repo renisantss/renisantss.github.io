@@ -847,9 +847,9 @@
         <button class="btn btn-ghost" id="close-admin-btn">Fechar ✕</button>
       </div>
 
-      <!-- FORMULÁRIO DE NOVO PROJETO -->
+      <!-- FORMULÁRIO DE NOVO / EDITAR PROJETO -->
       <form id="new-project-form" style="margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border);">
-        <h4 style="margin-bottom: 14px; color: var(--primary);">+ Adicionar Novo Projeto</h4>
+        <h4 id="form-title" style="margin-bottom: 14px; color: var(--primary);">+ Adicionar Novo Projeto</h4>
         <div class="admin-grid">
           <div class="admin-field">
             <label>Título do Projeto *</label>
@@ -895,7 +895,10 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary">Adicionar à Lista</button>
+        <div style="display: flex; gap: 10px;">
+          <button type="submit" class="btn btn-primary" id="submit-project-btn">Adicionar à Lista</button>
+          <button type="button" class="btn btn-ghost" id="cancel-edit-btn" style="display: none;">Cancelar Edição</button>
+        </div>
       </form>
 
       <!-- LISTA DOS PROJETOS ATUAIS -->
@@ -952,11 +955,9 @@
       }
     ];
 
-    // Carrega alterações salvas localmente ou usa a lista oficial do projetos.js
     const baseProjetos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...(typeof MEUS_PROJETOS !== 'undefined' ? MEUS_PROJETOS : [])];
     let listaProjetos = [...baseProjetos];
 
-    // Adiciona os dois projetos da Barbearia Teran se ainda não existirem na lista
     PROJETOS_TERAN.forEach(t => {
       if (!listaProjetos.some(p => p.titulo === t.titulo)) {
         listaProjetos.push(t);
@@ -964,6 +965,7 @@
     });
 
     let imagemUploadBase64 = "";
+    let indiceEditando = null;
 
     const container = document.getElementById('projects-container');
     const lightbox = document.getElementById('lightbox');
@@ -972,13 +974,15 @@
     const adminList = document.getElementById('admin-project-list');
     const inputImgFile = document.getElementById('p-img-file');
     const previewImg = document.getElementById('p-img-preview');
+    const formTitle = document.getElementById('form-title');
+    const submitBtn = document.getElementById('submit-project-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const formProjeto = document.getElementById('new-project-form');
 
-    // Lê a imagem selecionada e converte para Base64
     inputImgFile.addEventListener('change', e => {
       const file = e.target.files[0];
       if (!file) {
         imagemUploadBase64 = "";
-        previewImg.style.display = 'none';
         return;
       }
 
@@ -990,6 +994,19 @@
       };
       reader.readAsDataURL(file);
     });
+
+    function limparFormulario() {
+      formProjeto.reset();
+      indiceEditando = null;
+      imagemUploadBase64 = "";
+      previewImg.style.display = 'none';
+      previewImg.src = "";
+      formTitle.textContent = "+ Adicionar Novo Projeto";
+      submitBtn.textContent = "Adicionar à Lista";
+      cancelEditBtn.style.display = 'none';
+    }
+
+    cancelEditBtn.addEventListener('click', limparFormulario);
 
     function salvarLocal() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(listaProjetos));
@@ -1044,6 +1061,7 @@
             <div style="font-size: 0.78rem; color: var(--text-muted);">${p.badge} · ${p.visivel ? '🟢 Visível' : '🟡 Oculto'}</div>
           </div>
           <div class="admin-item-actions">
+            <button class="mini-btn" onclick="editarProjeto(${index})">Editar</button>
             <button class="mini-btn ${p.visivel ? '' : 'toggle-off'}" onclick="alternarVisibilidade(${index})">
               ${p.visivel ? 'Ocultar' : 'Mostrar'}
             </button>
@@ -1054,6 +1072,37 @@
       });
     }
 
+    window.editarProjeto = function(idx) {
+      const p = listaProjetos[idx];
+      indiceEditando = idx;
+
+      document.getElementById('p-titulo').value = p.titulo || "";
+      document.getElementById('p-badge').value = p.badge || "";
+      document.getElementById('p-cat').value = (p.categorias || ["bi"]).join(',');
+      document.getElementById('p-desc').value = p.descricao || "";
+      document.getElementById('p-tech').value = (p.tecnologias || []).join(', ');
+      document.getElementById('p-url').value = (p.links && p.links[0]) ? p.links[0].url : "https://github.com/renisantss";
+
+      if (p.imagem && !p.imagem.startsWith('data:')) {
+        document.getElementById('p-img').value = p.imagem;
+      } else {
+        document.getElementById('p-img').value = "";
+      }
+
+      if (p.imagem) {
+        previewImg.src = p.imagem;
+        previewImg.style.display = 'block';
+      } else {
+        previewImg.style.display = 'none';
+      }
+
+      imagemUploadBase64 = "";
+      formTitle.textContent = `✏️ Editando: ${p.titulo}`;
+      submitBtn.textContent = "Salvar Alterações";
+      cancelEditBtn.style.display = 'inline-flex';
+      adminModal.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     window.alternarVisibilidade = function(idx) {
       listaProjetos[idx].visivel = !listaProjetos[idx].visivel;
       salvarLocal();
@@ -1062,11 +1111,11 @@
     window.removerProjeto = function(idx) {
       if (confirm(`Remover "${listaProjetos[idx].titulo}" da lista?`)) {
         listaProjetos.splice(idx, 1);
+        if (indiceEditando === idx) limparFormulario();
         salvarLocal();
       }
     };
 
-    // Login com senha 1512
     document.getElementById('open-admin-btn').addEventListener('click', () => {
       const digitada = prompt("Digite a senha de administrador:");
       if (digitada === SENHA_ADMIN) {
@@ -1079,35 +1128,44 @@
 
     document.getElementById('close-admin-btn').addEventListener('click', () => {
       adminModal.classList.remove('open');
+      limparFormulario();
     });
 
-    // Adicionar novo projeto pelo formulário
-    document.getElementById('new-project-form').addEventListener('submit', e => {
+    formProjeto.addEventListener('submit', e => {
       e.preventDefault();
-      const imagemFinal = imagemUploadBase64 || document.getElementById('p-img').value.trim();
+      const caminhoDigitado = document.getElementById('p-img').value.trim();
 
-      const novo = {
-        visivel: true,
+      const dadosProjeto = {
+        visivel: indiceEditando !== null ? listaProjetos[indiceEditando].visivel : true,
         titulo: document.getElementById('p-titulo').value.trim(),
         badge: document.getElementById('p-badge').value.trim(),
         categorias: document.getElementById('p-cat').value.split(','),
-        imagem: imagemFinal,
+        imagem: imagemUploadBase64 || caminhoDigitado || (indiceEditando !== null ? listaProjetos[indiceEditando].imagem : ""),
         placeholder: document.getElementById('p-titulo').value.trim(),
         descricao: document.getElementById('p-desc').value.trim(),
         tecnologias: document.getElementById('p-tech').value.split(',').map(t => t.trim()).filter(Boolean),
-        links: [
-          { texto: "Ver Projeto ↗", url: document.getElementById('p-url').value.trim(), principal: true }
-        ]
+        links: indiceEditando !== null && listaProjetos[indiceEditando].links.length > 1
+          ? [
+              { ...listaProjetos[indiceEditando].links[0], url: document.getElementById('p-url').value.trim() },
+              ...listaProjetos[indiceEditando].links.slice(1)
+            ]
+          : [
+              { texto: "Ver Projeto ↗", url: document.getElementById('p-url').value.trim(), principal: true }
+            ]
       };
-      listaProjetos.unshift(novo);
+
+      if (indiceEditando !== null) {
+        listaProjetos[indiceEditando] = dadosProjeto;
+        alert("Projeto atualizado! Lembre-se de clicar em 'Copiar projetos.js' para publicar no GitHub.");
+      } else {
+        listaProjetos.unshift(dadosProjeto);
+        alert("Projeto adicionado! Lembre-se de clicar em 'Copiar projetos.js' para publicar no GitHub.");
+      }
+
       salvarLocal();
-      e.target.reset();
-      imagemUploadBase64 = "";
-      previewImg.style.display = 'none';
-      alert("Projeto adicionado! Lembre-se de copiar o projetos.js para salvar no GitHub.");
+      limparFormulario();
     });
 
-    // Copiar código atualizado do projetos.js
     document.getElementById('copy-js-btn').addEventListener('click', () => {
       const conteudo = `const MEUS_PROJETOS = ${JSON.stringify(listaProjetos, null, 2)};\n`;
       navigator.clipboard.writeText(conteudo).then(() => {
@@ -1115,7 +1173,6 @@
       });
     });
 
-    // Restaurar lista original do GitHub
     document.getElementById('reset-default-btn').addEventListener('click', () => {
       if (confirm("Descartar alterações locais e voltar para a lista oficial do GitHub?")) {
         localStorage.removeItem(STORAGE_KEY);
@@ -1125,12 +1182,12 @@
             listaProjetos.push(t);
           }
         });
+        limparFormulario();
         renderizarPortfolio();
         renderizarListaAdmin();
       }
     });
 
-    // Filtros
     document.querySelectorAll('.tab-btn').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
@@ -1144,7 +1201,6 @@
       });
     });
 
-    // Zoom nas imagens
     document.addEventListener('click', e => {
       if (e.target.classList.contains('zoomable')) {
         lightboxImg.src = e.target.src;
@@ -1153,7 +1209,6 @@
     });
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-    // Inicializa
     renderizarPortfolio();
   </script>
 </body>
