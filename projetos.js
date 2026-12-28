@@ -6,7 +6,7 @@
 const MEUS_PROJETOS = [
   {
     visivel: true,
-    titulo: "Catálogo Web & BI Comercial",
+    titulo: "Catálogo Web e BI Comercial",
     badge: "Em Produção · Extensão",
     categorias: ["bi", "python"],
     imagem: "img/catalogo.jpg",
@@ -17,6 +17,35 @@ const MEUS_PROJETOS = [
     links: [
       { texto: "Acessar Aplicação ↗", url: "https://catalogo-isabelle.streamlit.app", principal: true },
       { texto: "Repositório ↗", url: "https://github.com/renisantss/Trabalho-extens-o", principal: false }
+    ]
+  },
+  {
+    visivel: true,
+    titulo: "Teran Barber Studio (Site e Agendamento)",
+    badge: "Desenvolvimento Web",
+    categorias: ["python"],
+    imagem: "",
+    placeholder: "Teran Barber Studio",
+    descricao:
+      "Aplicação web completa para barbearia com vitrine de serviços, painel administrativo e integração com banco de dados e storage em nuvem via Supabase.",
+    tecnologias: ["HTML", "CSS", "JavaScript", "Supabase"],
+    links: [
+      { texto: "Acessar Site ↗", url: "https://teranbarberstudio.github.io/Teran-barber/", principal: true },
+      { texto: "GitHub ↗", url: "https://github.com/teranbarberstudio/Teran-barber", principal: false }
+    ]
+  },
+  {
+    visivel: true,
+    titulo: "Teran Corporativo (Gestão B2B)",
+    badge: "Sistema Web",
+    categorias: ["python"],
+    imagem: "",
+    placeholder: "Teran Corporativo",
+    descricao:
+      "Plataforma corporativa voltada para empresas parceiras, controle de planos (Estreia, Bronze, Prata e Ouro), cadastro de equipes, agendamentos e painel administrativo.",
+    tecnologias: ["HTML", "CSS", "JavaScript", "Supabase"],
+    links: [
+      { texto: "Ver no GitHub ↗", url: "https://github.com/TeranBarber/teran-corporativo", principal: true }
     ]
   },
   {
@@ -78,7 +107,7 @@ const MEUS_PROJETOS = [
   {
     visivel: true,
     titulo: "Mapa de Métricas Integrado",
-    badge: "Analytics & Algoritmos",
+    badge: "Analytics e Algoritmos",
     categorias: ["bi", "python"],
     imagem: "",
     placeholder: "Séries Temporais · Matplotlib",
