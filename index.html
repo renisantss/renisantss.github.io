@@ -910,7 +910,7 @@
           <h2>~/contato</h2>
           <p class="contato-sub">Proposta de estágio, vaga ou colaboração. Respondo em até 2 dias úteis.</p>
 
-          <form id="form-proposta" action="https://formspree.io/f/SEU_ID_AQUI" method="POST">
+          <form id="form-proposta">
             <div class="contato-field">
               <label for="empresa">empresa</label>
               <input type="text" id="empresa" name="empresa" required placeholder="Nome da empresa ou projeto">
@@ -1338,7 +1338,10 @@
       });
     });
 
-    // ENVIO DO FORMULÁRIO DE PROPOSTA
+    // ENVIO DO FORMULÁRIO DE PROPOSTA -> SUPABASE
+    const SUPABASE_URL = 'COLE_SUA_PROJECT_URL_AQUI';
+    const SUPABASE_ANON_KEY = 'COLE_SUA_CHAVE_ANON_AQUI';
+
     const formProposta = document.getElementById('form-proposta');
     const btnProposta = document.getElementById('btn-proposta');
     const statusProposta = document.getElementById('contato-status');
@@ -1350,11 +1353,24 @@
         btnProposta.textContent = 'Enviando...';
         statusProposta.textContent = '';
 
+        const payload = {
+          empresa: document.getElementById('empresa').value.trim(),
+          nome: document.getElementById('nome').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          tipo_contrato: document.getElementById('tipo_contrato').value,
+          mensagem: document.getElementById('mensagem').value.trim()
+        };
+
         try {
-          const resp = await fetch(formProposta.action, {
+          const resp = await fetch(`${SUPABASE_URL}/rest/v1/propostas`, {
             method: 'POST',
-            body: new FormData(formProposta),
-            headers: { Accept: 'application/json' }
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
           });
 
           if (resp.ok) {
@@ -1362,7 +1378,7 @@
             statusProposta.textContent = 'Proposta enviada com sucesso! Obrigado pelo contato, respondo em breve.';
             formProposta.reset();
           } else {
-            throw new Error('Falha no envio');
+            throw new Error('Falha ao salvar no Supabase');
           }
         } catch {
           statusProposta.style.color = '#ef4444';
