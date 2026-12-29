@@ -908,7 +908,7 @@
       <div class="contato-wrapper">
         <div class="contato-card">
           <h2>~/contato</h2>
-          <p class="contato-sub">Proposta de estágio, vaga ou colaboração. Respondo em até 2 dias úteis.</p>
+          <p class="contato-sub">Proposta de estágio, vaga ou colaboração. Respondo em até 1 dia útil.</p>
 
           <form id="form-proposta">
             <div class="contato-field">
@@ -1041,6 +1041,31 @@
       <!-- LISTA DOS PROJETOS ATUAIS -->
       <h4 style="margin-bottom: 12px;">Projetos Cadastrados</h4>
       <div id="admin-project-list"></div>
+
+      <!-- PROPOSTAS RECEBIDAS (SUPABASE AUTH) -->
+      <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h4>📩 Propostas Recebidas</h4>
+          <button type="button" class="mini-btn" id="btn-logout-supabase" style="display: none;">Sair do Supabase</button>
+        </div>
+
+        <div id="supabase-login-box" class="admin-grid" style="align-items: end; margin-bottom: 12px;">
+          <div class="admin-field" style="margin-bottom: 0;">
+            <label>E-mail do Supabase</label>
+            <input type="email" id="supa-email" placeholder="renisantsgames@gmail.com">
+          </div>
+          <div class="admin-field" style="margin-bottom: 0;">
+            <label>Senha</label>
+            <input type="password" id="supa-pass" placeholder="Sua senha">
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-login-supabase" style="grid-column: 1 / -1; justify-content: center;">
+            Entrar para ver propostas
+          </button>
+        </div>
+        <p id="supa-login-status" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;"></p>
+
+        <div id="admin-propostas-list"></div>
+      </div>
 
       <!-- EXPORTAR PARA O GITHUB -->
       <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
@@ -1257,6 +1282,7 @@
       const digitada = prompt("Digite a senha de administrador:");
       if (digitada === SENHA_ADMIN) {
         renderizarListaAdmin();
+        carregarPropostasAdmin();
         adminModal.classList.add('open');
       } else if (digitada !== null) {
         alert("Senha incorreta.");
@@ -1339,8 +1365,8 @@
     });
 
     // ENVIO DO FORMULÁRIO DE PROPOSTA -> SUPABASE
-    const SUPABASE_URL = 'COLE_SUA_PROJECT_URL_AQUI';
-    const SUPABASE_ANON_KEY = 'COLE_SUA_CHAVE_ANON_AQUI';
+    const SUPABASE_URL = 'https://knfmztjklbrxbgjqpywn.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_8rr8GzLM33zib6raYOwiHw_3QNmqvWp';
 
     const formProposta = document.getElementById('form-proposta');
     const btnProposta = document.getElementById('btn-proposta');
@@ -1387,6 +1413,123 @@
           btnProposta.disabled = false;
           btnProposta.textContent = 'Enviar proposta';
         }
+      });
+    }
+
+    // PROPOSTAS RECEBIDAS NO ADMIN (SUPABASE AUTH)
+    const SUPA_TOKEN_KEY = 'renisantss_supa_token';
+    const loginBox = document.getElementById('supabase-login-box');
+    const loginStatus = document.getElementById('supa-login-status');
+    const btnLoginSupa = document.getElementById('btn-login-supabase');
+    const btnLogoutSupa = document.getElementById('btn-logout-supabase');
+    const propostasListEl = document.getElementById('admin-propostas-list');
+
+    async function carregarPropostasAdmin() {
+      const token = sessionStorage.getItem(SUPA_TOKEN_KEY);
+      if (!token) {
+        loginBox.style.display = 'grid';
+        btnLogoutSupa.style.display = 'none';
+        propostasListEl.innerHTML = '';
+        return;
+      }
+
+      loginBox.style.display = 'none';
+      btnLogoutSupa.style.display = 'inline-flex';
+      propostasListEl.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted);">Carregando propostas...</p>';
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/rest/v1/propostas?select=*&order=criado_em.desc`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (resp.status === 401) {
+          sessionStorage.removeItem(SUPA_TOKEN_KEY);
+          loginStatus.style.color = '#f59e0b';
+          loginStatus.textContent = 'Sessão expirada. Faça login novamente.';
+          carregarPropostasAdmin();
+          return;
+        }
+
+        const dados = await resp.json();
+        if (!Array.isArray(dados) || dados.length === 0) {
+          propostasListEl.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted);">Nenhuma proposta recebida ainda.</p>';
+          return;
+        }
+
+        propostasListEl.innerHTML = dados.map(item => `
+          <div class="admin-item" style="flex-direction: column; align-items: stretch; gap: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <strong>${item.empresa} · ${item.nome}</strong>
+              <span style="font-size: 0.74rem; color: var(--primary);">${item.tipo_contrato}</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--secondary);">${item.email}</div>
+            <p style="font-size: 0.86rem; color: var(--text-main); margin: 4px 0;">${item.mensagem}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-muted);">
+              <span>${new Date(item.criado_em).toLocaleString('pt-BR')}</span>
+              <button type="button" class="mini-btn del" onclick="excluirPropostaAdmin(${item.id})">Excluir</button>
+            </div>
+          </div>
+        `).join('');
+      } catch {
+        propostasListEl.innerHTML = '<p style="font-size: 0.85rem; color: #ef4444;">Erro ao carregar propostas.</p>';
+      }
+    }
+
+    window.excluirPropostaAdmin = async function(id) {
+      const token = sessionStorage.getItem(SUPA_TOKEN_KEY);
+      if (!token || !confirm('Excluir esta proposta?')) return;
+
+      const resp = await fetch(`${SUPABASE_URL}/rest/v1/propostas?id=eq.${id}`, {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (resp.ok) carregarPropostasAdmin();
+    };
+
+    if (btnLoginSupa) {
+      btnLoginSupa.addEventListener('click', async () => {
+        const email = document.getElementById('supa-email').value.trim();
+        const password = document.getElementById('supa-pass').value;
+        loginStatus.textContent = 'Entrando...';
+        loginStatus.style.color = 'var(--text-muted)';
+
+        try {
+          const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({ email, password })
+          });
+
+          const data = await resp.json();
+          if (!resp.ok || !data.access_token) {
+            throw new Error(data.error_description || 'Credenciais inválidas');
+          }
+
+          sessionStorage.setItem(SUPA_TOKEN_KEY, data.access_token);
+          loginStatus.textContent = '';
+          carregarPropostasAdmin();
+        } catch (err) {
+          loginStatus.style.color = '#ef4444';
+          loginStatus.textContent = 'E-mail ou senha incorretos no Supabase.';
+        }
+      });
+    }
+
+    if (btnLogoutSupa) {
+      btnLogoutSupa.addEventListener('click', () => {
+        sessionStorage.removeItem(SUPA_TOKEN_KEY);
+        loginStatus.textContent = '';
+        carregarPropostasAdmin();
       });
     }
 
