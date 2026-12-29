@@ -927,6 +927,11 @@
             </div>
 
             <div class="contato-field">
+              <label for="telefone">telefone / whatsapp</label>
+              <input type="tel" id="telefone" name="telefone" required placeholder="(21) 99999-9999">
+            </div>
+
+            <div class="contato-field">
               <label for="tipo_contrato">tipo de contrato</label>
               <select id="tipo_contrato" name="tipo_contrato">
                 <option value="Estágio">Estágio</option>
@@ -1383,6 +1388,7 @@
           empresa: document.getElementById('empresa').value.trim(),
           nome: document.getElementById('nome').value.trim(),
           email: document.getElementById('email').value.trim(),
+          telefone: document.getElementById('telefone').value.trim(),
           tipo_contrato: document.getElementById('tipo_contrato').value,
           mensagem: document.getElementById('mensagem').value.trim()
         };
@@ -1465,7 +1471,10 @@
               <strong>${item.empresa} · ${item.nome}</strong>
               <span style="font-size: 0.74rem; color: var(--primary);">${item.tipo_contrato}</span>
             </div>
-            <div style="font-size: 0.8rem; color: var(--secondary);">${item.email}</div>
+            <div style="font-size: 0.8rem; color: var(--secondary);">
+              ${item.email}
+              ${item.telefone ? ` · <a href="https://wa.me/55${item.telefone.replace(/\D/g, '')}" target="_blank" style="color: var(--primary); text-decoration: none;">WhatsApp: ${item.telefone} ↗</a>` : ''}
+            </div>
             <p style="font-size: 0.86rem; color: var(--text-main); margin: 4px 0;">${item.mensagem}</p>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-muted);">
               <span>${new Date(item.criado_em).toLocaleString('pt-BR')}</span>
