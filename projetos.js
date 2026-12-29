@@ -12,11 +12,11 @@ const MEUS_PROJETOS = [
     imagem: "img/catalogo.jpg",
     placeholder: "",
     descricao:
-      "Sistema web em produção (Streamlit + Supabase) integrado a painel Power BI com estudo estatístico de 44 atendimentos, revelando queda de 77,5% no tempo médio de atendimento e R$ 8,93 mil faturados.",
-    tecnologias: ["Power BI", "Python", "Streamlit", "Supabase"],
+      "Sistema web em produção (HTML/CSS/JS + Supabase + GitHub Pages) integrado a painel Power BI com estudo estatístico de 44 atendimentos, revelando queda de 77,5% no tempo médio de atendimento e R$ 8,93 mil faturados.",
+    tecnologias: ["Power BI", "HTML/CSS/JS", "Supabase", "GitHub Pages"],
     links: [
-      { texto: "Acessar Aplicação ↗", url: "https://catalogo-isabelle.streamlit.app", principal: true },
-      { texto: "Repositório ↗", url: "https://github.com/renisantss/Trabalho-extens-o", principal: false }
+      { texto: "Acessar Aplicação ↗", url: "https://catalogo-isabelle.github.io/", principal: true },
+      { texto: "Repositório ↗", url: "https://github.com/catalogo-isabelle/catalogo-isabelle.github.io", principal: false }
     ]
   },
   {
